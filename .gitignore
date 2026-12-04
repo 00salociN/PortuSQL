@@ -9,6 +9,9 @@
 # Gerado pelo maven-shade-plugin (build local, nao versionar)
 /dependency-reduced-pom.xml
 
+# Ambiente Python usado para gerar a apresentação
+.venv/
+
 # Metadados do Eclipse (opcional, remova se quiser versionar)
 .settings/
 .classpath
