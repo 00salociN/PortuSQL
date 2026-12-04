@@ -24,6 +24,7 @@ public final class ConfigCli {
     private boolean mostrarTempo = true;
     private int limiteLinhas = 1000;
     private boolean mostrarDiffDer = true;
+    private boolean banner = true;
 
     public ConfigCli() {
     }
@@ -40,6 +41,7 @@ public final class ConfigCli {
             config.mostrarSql = Boolean.parseBoolean(props.getProperty("mostrarSql", "true"));
             config.mostrarTempo = Boolean.parseBoolean(props.getProperty("mostrarTempo", "true"));
             config.mostrarDiffDer = Boolean.parseBoolean(props.getProperty("mostrarDiffDer", "true"));
+            config.banner = !valorDesliga(props.getProperty("banner", "auto"));
             config.limiteLinhas = Integer.parseInt(props.getProperty("limiteLinhas", "1000").trim());
         } catch (IOException | NumberFormatException e) {
             // mantem padroes se o arquivo estiver ilegivel
@@ -54,6 +56,7 @@ public final class ConfigCli {
         props.setProperty("mostrarTempo", Boolean.toString(mostrarTempo));
         props.setProperty("limiteLinhas", Integer.toString(limiteLinhas));
         props.setProperty("mostrarDiffDer", Boolean.toString(mostrarDiffDer));
+        props.setProperty("banner", banner ? "auto" : "off");
         try {
             Files.createDirectories(ARQUIVO.getParent());
             try (Writer escritor = Files.newBufferedWriter(ARQUIVO, StandardCharsets.UTF_8)) {
@@ -76,6 +79,9 @@ public final class ConfigCli {
             case "mostrarDiffDer":
                 mostrarDiffDer = Boolean.parseBoolean(valor);
                 return true;
+            case "banner":
+                banner = !valorDesliga(valor);
+                return true;
             case "limiteLinhas":
                 limiteLinhas = Math.max(0, Integer.parseInt(valor.trim()));
                 return true;
@@ -89,7 +95,8 @@ public final class ConfigCli {
         return "mostrarSql=" + mostrarSql
                 + ", mostrarTempo=" + mostrarTempo
                 + ", limiteLinhas=" + limiteLinhas
-                + ", mostrarDiffDer=" + mostrarDiffDer;
+                + ", mostrarDiffDer=" + mostrarDiffDer
+                + ", banner=" + (banner ? "auto" : "off");
     }
 
     public boolean isMostrarSql() {
@@ -116,11 +123,28 @@ public final class ConfigCli {
         this.limiteLinhas = Math.max(0, limiteLinhas);
     }
 
+    public boolean isBanner() {
+        return banner;
+    }
+
+    public void setBanner(boolean banner) {
+        this.banner = banner;
+    }
+
     public boolean isMostrarDiffDer() {
         return mostrarDiffDer;
     }
 
     public void setMostrarDiffDer(boolean mostrarDiffDer) {
         this.mostrarDiffDer = mostrarDiffDer;
+    }
+
+    private static boolean valorDesliga(String valor) {
+        if (valor == null) {
+            return false;
+        }
+        String v = valor.trim().toLowerCase();
+        return v.equals("off") || v.equals("false") || v.equals("no")
+                || v.equals("nao") || v.equals("não") || v.equals("0") || v.equals("none");
     }
 }

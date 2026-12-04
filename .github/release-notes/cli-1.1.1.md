@@ -21,7 +21,8 @@ SELECIONAR nome, idade DE alunos ONDE idade > 18;
 - comandos PortuSQL em português; `;` final é opcional; comandos multi-linha; comentários `--` e `/* ... */`;
 - `\ajuda` lista os meta-comandos: `\bancos`, `\usar`, `\criar`, `\excluir`, `\tabelas`, `\visoes`, `\funcoes`, `\gatilhos`, `\colunas`, `\der`, `\der diff`, `\historico`, `\salvar`, `\abrir`, `\plano`, `\parar`, `\config`, `\pasta`, `\atualizacao`, `\sobre`; `\sair` encerra;
 - bancos H2 embarcados em `~/.portusql`; configuração da CLI em `~/.portusql/cli/config.properties`; histórico em `~/.portusql/cli/history`;
-- motor `PortuSQL.PortuSQL.Interpretador` (Lexer → Parser → Tradutor → Executor), H2 embutido no `.jar`, versão lida de dentro do executável, verificação de atualização em segundo plano.
+- motor `PortuSQL.PortuSQL.Interpretador` (Lexer → Parser → Tradutor → Executor), H2 embutido no `.jar`, versão lida de dentro do executável, verificação de atualização em segundo plano;
+- **logo ASCII art** no início (recurso `portusql-cli-logo.txt`); desligue com `\config banner off` (chave `banner`, `auto`/`off`).
 
 ## Artefato
 

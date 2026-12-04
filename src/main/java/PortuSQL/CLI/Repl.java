@@ -327,7 +327,7 @@ public final class Repl {
         String[] partes = arg.split("\\s+", 2);
         if (partes.length < 2) {
             System.out.println("Uso: \\config <chave> <valor>"
-                    + " (mostrarSql, mostrarTempo, limiteLinhas, mostrarDiffDer)");
+                    + " (mostrarSql, mostrarTempo, limiteLinhas, mostrarDiffDer, banner)");
             return;
         }
         try {

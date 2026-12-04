@@ -15,6 +15,9 @@ public final class Main {
     }
 
     public static void main(String[] args) {
+        if (ConfigCli.carregar().isBanner()) {
+            System.out.println(Renderizador.logo());
+        }
         System.out.println("PortuSQL CLI " + BuildInfo.versao());
         System.out.println("Digite \\ajuda para ver os comandos. Digite \\sair para encerrar.");
 

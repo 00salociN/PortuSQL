@@ -1,5 +1,8 @@
 package PortuSQL.CLI;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import Conexao.DiffDer;
@@ -107,6 +110,22 @@ public final class Renderizador {
         return diff.resumo();
     }
 
+    /** logo ASCII art de inicializacao (recurso {@code portusql-cli-logo.txt}). */
+    public static String logo() {
+        try (InputStream in = Renderizador.class.getResourceAsStream("/portusql-cli-logo.txt")) {
+            if (in != null) {
+                return new String(in.readAllBytes(), StandardCharsets.UTF_8).stripTrailing();
+            }
+        } catch (IOException e) {
+            // cai no texto embutido abaixo
+        }
+        return """
+                 ___         _        ___  ___  _
+                | _ \\___ _ _| |_ _  _/ __|/ _ \\| |
+                |  _/ _ \\ '_|  _| || \\__ \\ (_) | |__
+                |_| \\___/_|  \\__|\\_,_|___/\\__\\_\\____|""";
+    }
+
     /** texto da meta-comando \\ajuda. */
     public static String ajuda() {
         return """
@@ -130,7 +149,7 @@ public final class Renderizador {
                   \\plano <comando>               Mostra plano (EXPLAIN) do SQL traduzido
                   \\parar                         Interrompe execução em andamento
                   \\config                        Mostra configurações
-                  \\config <chave> <valor>        Altera configuração (mostrarSql, mostrarTempo, limiteLinhas, mostrarDiffDer)
+                  \\config <chave> <valor>        Altera configuração (mostrarSql, mostrarTempo, limiteLinhas, mostrarDiffDer, banner)
                   \\pasta                         Mostra/abre pasta dos bancos
                   \\atualizacao                   Verifica atualizações
                   \\sobre                         Informações do PortuSQL
